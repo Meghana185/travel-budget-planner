@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voyagr — Expenses</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/trips.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="brand-icon">✈</div><span>Voyagr</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+      <a href="trips.html" class="nav-item"><span class="nav-icon">🗺</span><span>My Trips</span></a>
+      <a href="expenses.html" class="nav-item active"><span class="nav-icon">💳</span><span>Expenses</span></a>
+      <a href="analytics.html" class="nav-item"><span class="nav-icon">📈</span><span>Analytics</span></a>
+      <a href="budget.html" class="nav-item"><span class="nav-icon">💰</span><span>Budget</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebarUser"></div>
+      <button class="logout-btn" onclick="logout()">↩ Logout</button>
+    </div>
+  </aside>
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2>Expenses 💳</h2>
+        <p class="sub-head">Track every penny of your travels</p>
+      </div>
+      <button class="btn-accent" onclick="openExpenseModal()">+ Add Expense</button>
+    </header>
+
+    <!-- Trip Filter -->
+    <div class="filter-bar" style="flex-wrap:wrap;gap:8px">
+      <select id="tripFilter" class="trip-select" onchange="loadExpenses()">
+        <option value="all">All Trips</option>
+      </select>
+      <select id="catFilter" class="trip-select" onchange="loadExpenses()">
+        <option value="all">All Categories</option>
+        <option value="flights">✈ Flights</option>
+        <option value="hotels">🏨 Hotels</option>
+        <option value="food">🍽 Food</option>
+        <option value="transport">🚌 Transport</option>
+        <option value="activities">🎡 Activities</option>
+        <option value="shopping">🛍 Shopping</option>
+        <option value="other">📦 Other</option>
+      </select>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="exp-summary" id="expSummary"></div>
+
+    <!-- Expenses Table -->
+    <div class="table-card">
+      <table class="expense-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Trip</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTableBody"></tbody>
+      </table>
+      <div class="empty-state hidden" id="expEmptyState">
+        <div class="empty-icon">💸</div>
+        <h3>No expenses yet</h3>
+        <p>Start tracking your spending</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Expense Modal -->
+  <div class="modal-overlay hidden" id="expModalOverlay" onclick="closeExpenseModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Expense</h3>
+        <button class="modal-close" onclick="closeExpenseModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="input-group">
+            <label>Trip</label>
+            <select id="expTrip"><option value="">Select trip...</option></select>
+          </div>
+          <div class="input-group">
+            <label>Date</label>
+            <input type="date" id="expDate"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label>Category</label>
+            <select id="expCategory">
+              <option value="flights">✈ Flights</option>
+              <option value="hotels">🏨 Hotels</option>
+              <option value="food">🍽 Food</option>
+              <option value="transport">🚌 Transport</option>
+              <option value="activities">🎡 Activities</option>
+              <option value="shopping">🛍 Shopping</option>
+              <option value="other">📦 Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Amount ($)</label>
+            <input type="number" id="expAmount" placeholder="0.00" step="0.01"/>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Description</label>
+          <input type="text" id="expDesc" placeholder="e.g. Dinner at local restaurant"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeExpenseModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveExpense()">Add Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/expenses.js"></script>
+</body>
+</html>

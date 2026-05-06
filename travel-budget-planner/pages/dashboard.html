@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voyagr — Dashboard</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">✈</div>
+      <span>Voyagr</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </a>
+      <a href="trips.html" class="nav-item">
+        <span class="nav-icon">🗺</span><span>My Trips</span>
+      </a>
+      <a href="expenses.html" class="nav-item">
+        <span class="nav-icon">💳</span><span>Expenses</span>
+      </a>
+      <a href="analytics.html" class="nav-item">
+        <span class="nav-icon">📈</span><span>Analytics</span>
+      </a>
+      <a href="budget.html" class="nav-item">
+        <span class="nav-icon">💰</span><span>Budget</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebarUser"></div>
+      <button class="logout-btn" onclick="logout()">↩ Logout</button>
+    </div>
+  </aside>
+
+  <!-- Mobile hamburger -->
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2 id="greetingText">Good morning, Traveler! 👋</h2>
+        <p class="sub-head">Here's your travel overview</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-accent" onclick="window.location.href='trips.html'">+ New Trip</button>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card card-blue">
+        <div class="stat-icon">✈</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Trips</span>
+          <span class="stat-value" id="totalTrips">0</span>
+        </div>
+      </div>
+      <div class="stat-card card-green">
+        <div class="stat-icon">💸</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Spent</span>
+          <span class="stat-value" id="totalSpent">$0</span>
+        </div>
+      </div>
+      <div class="stat-card card-orange">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+          <span class="stat-label">Avg Budget Used</span>
+          <span class="stat-value" id="avgBudget">0%</span>
+        </div>
+      </div>
+      <div class="stat-card card-purple">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-info">
+          <span class="stat-label">Countries Visited</span>
+          <span class="stat-value" id="countriesVisited">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-row">
+      <div class="chart-card wide">
+        <h3>Monthly Spending Trend</h3>
+        <canvas id="spendingChart" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Expense Breakdown</h3>
+        <canvas id="categoryChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <!-- Recent Trips + Budget Summary -->
+    <section class="bottom-row">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Recent Trips</h3>
+          <a href="trips.html" class="see-all">See all →</a>
+        </div>
+        <div id="recentTripsList" class="trips-mini-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Budget Health</h3>
+        </div>
+        <div id="budgetHealthList" class="budget-health-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voyagr — Travel Budget Planner</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="login-page">
+
+  <!-- Animated Background -->
+  <div class="bg-layer">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Floating destinations -->
+  <div class="floating-tags">
+    <span class="tag" style="--d:0s;--x:10%;--y:15%">🗼 Paris</span>
+    <span class="tag" style="--d:1.2s;--x:80%;--y:10%">🏯 Tokyo</span>
+    <span class="tag" style="--d:0.6s;--x:5%;--y:70%">🗽 New York</span>
+    <span class="tag" style="--d:1.8s;--x:75%;--y:75%">🏝 Bali</span>
+    <span class="tag" style="--d:0.9s;--x:45%;--y:85%">🎭 Rome</span>
+    <span class="tag" style="--d:2.1s;--x:88%;--y:45%">🌆 Dubai</span>
+  </div>
+
+  <!-- Login Card -->
+  <main class="login-wrap">
+    <div class="login-card" id="loginCard">
+      <div class="brand">
+        <div class="brand-icon">✈</div>
+        <h1>Voyagr</h1>
+        <p class="tagline">Your intelligent travel budget companion</p>
+      </div>
+
+      <!-- Tab Switch -->
+      <div class="auth-tabs">
+        <button class="tab active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="form-section" id="loginForm">
+        <div class="input-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="icon">✉</span>
+            <input type="email" id="loginEmail" placeholder="you@example.com"/>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="••••••••"/>
+          </div>
+        </div>
+        <p class="error-msg" id="loginError"></p>
+        <button class="btn-primary" onclick="handleLogin()">Sign In →</button>
+        <div class="divider"><span>or try demo</span></div>
+        <button class="btn-demo" onclick="handleDemo()">🚀 Launch Demo</button>
+      </div>
+
+      <!-- Register Form -->
+      <div class="form-section hidden" id="registerForm">
+        <div class="input-group">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <span class="icon">👤</span>
+            <input type="text" id="regName" placeholder="Alex Johnson"/>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="icon">✉</span>
+            <input type="email" id="regEmail" placeholder="you@example.com"/>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="regPassword" placeholder="Min. 6 characters"/>
+          </div>
+        </div>
+        <p class="error-msg" id="registerError"></p>
+        <button class="btn-primary" onclick="handleRegister()">Create Account →</button>
+      </div>
+    </div>
+
+    <p class="footer-note">Cloud-synced · Real-time analytics · Smart budgeting</p>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+</body>
+</html>

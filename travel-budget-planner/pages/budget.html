@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voyagr — Budget Planner</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/budget.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="brand-icon">✈</div><span>Voyagr</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+      <a href="trips.html" class="nav-item"><span class="nav-icon">🗺</span><span>My Trips</span></a>
+      <a href="expenses.html" class="nav-item"><span class="nav-icon">💳</span><span>Expenses</span></a>
+      <a href="analytics.html" class="nav-item"><span class="nav-icon">📈</span><span>Analytics</span></a>
+      <a href="budget.html" class="nav-item active"><span class="nav-icon">💰</span><span>Budget</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebarUser"></div>
+      <button class="logout-btn" onclick="logout()">↩ Logout</button>
+    </div>
+  </aside>
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2>Budget Planner 💰</h2>
+        <p class="sub-head">Smart budgeting for your next adventure</p>
+      </div>
+    </header>
+
+    <!-- Trip Selector -->
+    <div class="trip-selector-bar">
+      <label>Select Trip:</label>
+      <select id="budgetTripSelect" onchange="loadBudgetForTrip()">
+        <option value="">-- Choose a trip --</option>
+      </select>
+    </div>
+
+    <!-- Budget Dashboard -->
+    <div id="budgetDashboard" class="hidden">
+      <!-- Overview -->
+      <section class="budget-overview">
+        <div class="budget-hero">
+          <h3 id="budgetTripName">Trip Name</h3>
+          <div class="budget-ring-wrap">
+            <canvas id="budgetDonut" width="200" height="200"></canvas>
+            <div class="ring-center">
+              <span id="ringPct">0%</span>
+              <small>used</small>
+            </div>
+          </div>
+          <div class="budget-nums">
+            <div class="bnum"><span class="bnum-label">Total Budget</span><span class="bnum-val" id="bTotal">$0</span></div>
+            <div class="bnum"><span class="bnum-label">Spent</span><span class="bnum-val spent" id="bSpent">$0</span></div>
+            <div class="bnum"><span class="bnum-label">Remaining</span><span class="bnum-val remain" id="bRemain">$0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Budgets -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Category Budget Breakdown</h3>
+          <button class="btn-accent small" onclick="openCatBudgetModal()">Edit</button>
+        </div>
+        <div id="catBudgetList" class="cat-budget-list"></div>
+      </section>
+
+      <!-- Smart Suggestions -->
+      <section class="panel suggestions-panel">
+        <h3>🤖 Smart Budget Suggestions</h3>
+        <div id="suggestionsList" class="suggestions-grid"></div>
+      </section>
+
+      <!-- Daily Budget -->
+      <section class="panel">
+        <h3>📅 Daily Budget Guide</h3>
+        <div id="dailyBudget" class="daily-budget-wrap"></div>
+      </section>
+    </div>
+
+    <!-- Empty state -->
+    <div id="budgetEmpty" class="empty-state" style="margin-top:80px">
+      <div class="empty-icon">💰</div>
+      <h3>Select a trip to view budget</h3>
+      <p>Choose a trip from the dropdown to see budget planning</p>
+    </div>
+  </main>
+
+  <!-- Category Budget Modal -->
+  <div class="modal-overlay hidden" id="catBudgetModal" onclick="closeCatBudgetModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Category Budgets</h3>
+        <button class="modal-close" onclick="closeCatBudgetModal()">✕</button>
+      </div>
+      <div class="modal-body" id="catBudgetForm"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeCatBudgetModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveCatBudgets()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/budget.js"></script>
+</body>
+</html>
